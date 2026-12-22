@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;booking-form&gt; — Demo</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Inter,sans-serif;max-width:720px;margin:50px auto;padding:0 20px;color:#222;line-height:1.6}
+  h1{font-size:26px}
+  code{background:#f2f2f2;padding:2px 6px;border-radius:4px;font-size:13px}
+  pre{background:#1e1e1e;color:#e6e6e6;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
+  .demo-box{margin:28px 0;max-width:420px}
+</style>
+</head>
+<body>
+  <h1>&lt;booking-form&gt; — Demo</h1>
+  <p>A single custom element, zero dependencies, Shadow-DOM encapsulated
+     (its styles never leak into or get overridden by your page's CSS).</p>
+
+  <h2>Example 1 — WhatsApp adapter</h2>
+  <div class="demo-box">
+    <booking-form
+      heading="Book Your Chardham Yatra"
+      submit-label="Send Enquiry"
+      adapter="whatsapp"
+      whatsapp-phone="919953223647"
+      color="#580869"
+      packages='["Badrinath Package","Kedarnath Package","Tungnath Package","Dodham Tour Package","Teendham Tour Package","Chardham Tour Package"]'>
+    </booking-form>
+  </div>
+  <pre>&lt;script src="booking-form.js"&gt;&lt;/script&gt;
+
+&lt;booking-form
+  heading="Book Your Chardham Yatra"
+  submit-label="Send Enquiry"
+  adapter="whatsapp"
+  whatsapp-phone="919953223647"
+  color="#580869"
+  packages='["Badrinath Package","Kedarnath Package","Tungnath Package"]'&gt;
+&lt;/booking-form&gt;</pre>
+
+  <h2>Example 2 — Webhook adapter (Google Sheets / your own API)</h2>
+  <pre>&lt;booking-form
+  heading="Request a Callback"
+  adapter="webhook"
+  endpoint="https://script.google.com/macros/s/XXXX/exec"
+  whatsapp-phone="919953223647"&gt;
+&lt;/booking-form&gt;
+
+&lt;script&gt;
+  document.querySelector("booking-form")
+    .addEventListener("bf:success", (e) =&gt; console.log("Lead captured:", e.detail.data));
+&lt;/script&gt;</pre>
+  <p style="font-size:13px;color:#666">If the webhook request fails, the component automatically falls back
+     to opening WhatsApp with the same details — so you never lose a lead to a flaky network.</p>
+
+  <h2>Events</h2>
+  <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+    <tr><th>Event</th><th>detail</th><th>Fires</th></tr>
+    <tr><td><code>bf:submit</code></td><td><code>{data, valid}</code></td><td>On every submit attempt, before validation gate</td></tr>
+    <tr><td><code>bf:success</code></td><td><code>{data, result}</code></td><td>After the adapter resolves successfully</td></tr>
+    <tr><td><code>bf:error</code></td><td><code>{data, error}</code></td><td>If the adapter (e.g. webhook) throws/rejects</td></tr>
+  </table>
+
+  <script src="booking-form.js"></script>
+</body>
+</html>
